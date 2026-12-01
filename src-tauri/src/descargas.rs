@@ -877,6 +877,11 @@ impl Descargas {
                 .args(["--parse-metadata", "playlist_title:%(album)s"])
                 .args(["--parse-metadata", "playlist_index:%(track_number)s"]);
         }
+        if enlaces::es_de_linkedin(&descarga.url) {
+            // El título de LinkedIn es "Autor | 52 likes · 1 comment | LinkedIn": mejor la primera
+            // línea del texto de la publicación (si no la hay, se queda el de siempre, limpio)
+            comando.args(["--parse-metadata", r"description:^\s*(?P<title>[^\r\n]{1,150})"]);
+        }
         let carrusel = sesiones::Plataforma::de_url(&descarga.url).is_some_and(|p| p.tiene_carruseles());
         let lista = enlaces::es_solo_lista(&descarga.url);
         if carrusel || lista {
@@ -1138,9 +1143,22 @@ fn leer_titulos(ruta: &Path) -> HashMap<String, (Option<String>, Option<String>)
             let mut campos = linea.splitn(3, '\t');
             let archivo = Path::new(campos.next()?.trim());
             let nombre = archivo.file_stem()?.to_str()?.to_lowercase();
-            Some((nombre, (campos.next().and_then(no_vacio), campos.next().and_then(no_vacio))))
+            let lista = campos.next().and_then(no_vacio);
+            Some((nombre, (lista, campos.next().map(limpiar_titulo).as_deref().and_then(no_vacio))))
         })
         .collect()
+}
+
+/// Quita la coletilla de LinkedIn: "Autor | 52 likes · 1 comment | LinkedIn" → "Autor"
+fn limpiar_titulo(titulo: &str) -> String {
+    let Some(resto) = titulo.trim().strip_suffix("| LinkedIn") else { return titulo.to_string() };
+    let partes: Vec<&str> = resto.split(" | ").map(str::trim).filter(|p| !p.is_empty()).collect();
+    let es_contador = |p: &str| {
+        let p = p.to_lowercase();
+        p.chars().any(|c| c.is_ascii_digit())
+            && ["like", "comment", "reaction", "repost", "me gusta", "comentario", "reacci"].iter().any(|c| p.contains(c))
+    };
+    partes.into_iter().filter(|p| !es_contador(p)).collect::<Vec<_>>().join(" | ")
 }
 
 /// En solo audio, yt-dlp deja la imagen de cada elemento junto al audio y con su nombre
@@ -1404,6 +1422,15 @@ mod pruebas {
         p.leer("[info] def: Downloading 1 format(s): 137+140");
         p.leer("[download] Destination: video-5.f137.mp4");
         assert_eq!(p.leer("klippo|100|100|NA|0"), Some(avance(Some(0.485), None, Some((5, 10)))));
+    }
+
+    #[test]
+    fn titulo_de_linkedin_sin_coletilla() {
+        assert_eq!(limpiar_titulo("Ana Inventada | 52 likes · 1 comment | LinkedIn"), "Ana Inventada");
+        assert_eq!(limpiar_titulo("Ana Inventada | 3 reacciones | LinkedIn"), "Ana Inventada");
+        assert_eq!(limpiar_titulo("Nuevo producto | Empresa Ficticia | LinkedIn"), "Nuevo producto | Empresa Ficticia");
+        assert_eq!(limpiar_titulo("Un vídeo | otro sitio"), "Un vídeo | otro sitio");
+        assert_eq!(limpiar_titulo("| LinkedIn"), "");
     }
 
     #[test]

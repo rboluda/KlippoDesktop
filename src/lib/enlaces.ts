@@ -4,7 +4,7 @@ const URL = /https?:\/\/[^\s<>"']+/i;
 
 const DOMINIOS_SOPORTADOS = [
   "youtube.com", "youtu.be", "tiktok.com", "x.com", "twitter.com", "instagram.com",
-  "facebook.com", "fb.watch", "fb.com", "open.spotify.com", "spotify.link",
+  "facebook.com", "fb.watch", "fb.com", "open.spotify.com", "spotify.link", "linkedin.com", "lnkd.in",
 ];
 
 /** ¿Es un enlace de Spotify (open.spotify.com, spotify.link o spotify:tipo:id)? Lo que sea
@@ -76,5 +76,6 @@ export function plataforma(url: string): string {
   if (es("instagram.com")) return "Instagram";
   if (es("facebook.com", "fb.watch", "fb.com")) return "Facebook";
   if (es("open.spotify.com", "spotify.link")) return "Spotify";
+  if (es("linkedin.com", "lnkd.in")) return "LinkedIn";
   return h.replace(/^www\./, "");
 }

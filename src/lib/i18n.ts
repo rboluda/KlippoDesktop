@@ -259,7 +259,7 @@ const es = {
 
   acercaDe: "Acerca de Klippo",
   descripcion:
-    "Descarga vídeos de YouTube, TikTok, X, Instagram y Facebook, recórtalos y compártelos. Sin rodeos.",
+    "Descarga vídeos de YouTube, TikTok, X, Instagram, Facebook y LinkedIn, recórtalos y compártelos. Sin rodeos.",
   principios:
     "Sin publicidad, sin analítica, sin cuentas. Tus vídeos no salen de Klippo salvo que tú lo pidas.",
   autor: "Hecho por rboluda",
@@ -526,7 +526,7 @@ const en: typeof es = {
 
   acercaDe: "About Klippo",
   descripcion:
-    "Download videos from YouTube, TikTok, X, Instagram and Facebook, trim them and share them. No fuss.",
+    "Download videos from YouTube, TikTok, X, Instagram, Facebook and LinkedIn, trim them and share them. No fuss.",
   principios: "No ads, no analytics, no accounts. Your videos never leave Klippo unless you ask.",
   autor: "Made by rboluda",
   codigo: "Source code",

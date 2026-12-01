@@ -7,7 +7,7 @@
 <p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <b>Descarga, recorta y comparte vídeos de YouTube, TikTok, X, Instagram y Facebook.</b><br>
+  <b>Descarga, recorta y comparte vídeos de YouTube, TikTok, X, Instagram, Facebook y LinkedIn.</b><br>
   Sin publicidad. Sin cuentas. Sin restos en tu disco.<br>
   Los vídeos se borran solos: Klippo vacía su carpeta temporal cada hora.
 </p>
@@ -25,12 +25,14 @@ misma idea, los mismos colores y lo aprendido allí sobre cada plataforma.
 
 ## Qué hace
 
-- **Descargar** de YouTube, TikTok, X, Instagram y Facebook (y muchas webs más) con yt-dlp, en
+- **Descargar** de YouTube, TikTok, X, Instagram, Facebook y LinkedIn (y muchas webs más) con yt-dlp, en
   H.264 + AAC para que el vídeo se vea y se comparta en cualquier sitio. Eliges la calidad en
   cada vídeo: mejor, 1080p, 720p, 480p o solo audio en **M4A** (sin recodificar) o en **MP3**
   (VBR V0, unos 245 kbps). Los audios llevan dentro la carátula, el título y el artista y, en
   las listas, el álbum (el nombre de la lista) y el número de pista. En TikTok solo se usan formatos con
   imagen y sonido juntos, y si un vídeo llega mudo Klippo lo vuelve a pedir con otro formato.
+  En LinkedIn valen los enlaces de publicaciones y los acortados (`lnkd.in/…`), y el vídeo toma
+  como título la primera línea del texto de la publicación.
 - **Listas de reproducción** de YouTube (un enlace `youtube.com/playlist?list=…`, hasta 500
   elementos) y **carruseles** de Instagram y X (hasta 20): la barra avanza sobre el total
   («40 % · 4 de 10») y la lista ocupa una sola tarjeta con **Guardar todo**

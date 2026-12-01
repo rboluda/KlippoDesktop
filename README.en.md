@@ -7,7 +7,7 @@
 <p align="center"><a href="README.md">Español</a> · <b>English</b></p>
 
 <p align="center">
-  <b>Download, trim and share videos from YouTube, TikTok, X, Instagram and Facebook.</b><br>
+  <b>Download, trim and share videos from YouTube, TikTok, X, Instagram, Facebook and LinkedIn.</b><br>
   No ads. No accounts. Nothing left behind on your disk.<br>
   Videos delete themselves: Klippo empties its temporary folder every hour.
 </p>
@@ -25,13 +25,14 @@ same idea, the same colors and everything learned there about each platform.
 
 ## What it does
 
-- **Download** from YouTube, TikTok, X, Instagram and Facebook (and many more sites) with
+- **Download** from YouTube, TikTok, X, Instagram, Facebook and LinkedIn (and many more sites) with
   yt-dlp, as H.264 + AAC so the video plays and shares anywhere. Pick the quality for each
   video: best, 1080p, 720p, 480p or audio only in **M4A** (not re-encoded) or **MP3** (VBR V0,
   about 245 kbps). Audio files carry the cover, title and artist and, in playlists, the album
   (the playlist name) and the track number. On TikTok only formats with picture and
   sound together are used, and if a video arrives silent Klippo asks for it again in another
-  format.
+  format. On LinkedIn both post links and short ones (`lnkd.in/…`) work, and the video takes
+  the first line of the post's text as its title.
 - YouTube **playlists** (a `youtube.com/playlist?list=…` link, up to 500 items) and Instagram
   and X **carousels** (up to 20): the bar shows the overall progress ("40 % · 4 of 10") and the
   playlist takes a single card with **Save all** (`Downloads\Klippo\<playlist>\`, each file

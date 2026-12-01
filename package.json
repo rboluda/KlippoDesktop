@@ -1,7 +1,7 @@
 {
   "name": "klippo-desktop",
   "version": "1.11.1",
-  "description": "Klippo para Windows: descarga, recorta y comparte vídeos de YouTube, TikTok, X, Instagram y Facebook",
+  "description": "Klippo para Windows: descarga, recorta y comparte vídeos de YouTube, TikTok, X, Instagram, Facebook y LinkedIn",
   "type": "module",
   "scripts": {
     "dev": "vite dev",

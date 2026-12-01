@@ -1,8 +1,8 @@
 // Reconocer enlaces de vídeo en texto copiado (igual que util/Enlaces.kt de Android)
 
-const DOMINIOS_SOPORTADOS: [&str; 11] = [
+const DOMINIOS_SOPORTADOS: [&str; 13] = [
     "youtube.com", "youtu.be", "tiktok.com", "x.com", "twitter.com", "instagram.com",
-    "facebook.com", "fb.watch", "fb.com", "open.spotify.com", "spotify.link",
+    "facebook.com", "fb.watch", "fb.com", "open.spotify.com", "spotify.link", "linkedin.com", "lnkd.in",
 ];
 
 /// Las apps suelen copiar "Mira este vídeo https://...": se queda solo la URL
@@ -20,6 +20,11 @@ pub fn extraer_url(texto: &str) -> Option<String> {
 /// ¿Es de una de las plataformas conocidas?
 pub fn es_soportada(url: &str) -> bool {
     host(url).is_some_and(|h| DOMINIOS_SOPORTADOS.iter().any(|d| h == *d || h.ends_with(&format!(".{d}"))))
+}
+
+/// ¿Es de LinkedIn (linkedin.com o su acortador lnkd.in, que yt-dlp sigue solo)?
+pub fn es_de_linkedin(url: &str) -> bool {
+    host(url).is_some_and(|h| ["linkedin.com", "lnkd.in"].iter().any(|d| h == *d || h.ends_with(&format!(".{d}"))))
 }
 
 /// ¿Es un enlace que es solo de una lista de YouTube (youtube.com/playlist?list=…)? Un vídeo
@@ -49,6 +54,16 @@ pub fn host(url: &str) -> Option<String> {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    #[test]
+    fn linkedin() {
+        assert!(es_soportada("https://lnkd.in/p/abcd1234"));
+        assert!(es_soportada("https://www.linkedin.com/posts/alguien_algo-ugcPost-123-Ab/"));
+        assert!(es_de_linkedin("https://es.linkedin.com/feed/update/urn:li:activity:123/"));
+        assert!(es_de_linkedin("https://lnkd.in/p/abcd1234"));
+        assert!(!es_de_linkedin("https://linkedin.com.ejemplo.com/posts/x"));
+        assert!(!es_de_linkedin("https://youtu.be/abc"));
+    }
 
     #[test]
     fn extrae_la_url_de_un_texto() {
